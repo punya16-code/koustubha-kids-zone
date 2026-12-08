@@ -1,31 +1,43 @@
 
 import type { Metadata } from "next";
-import { Lilita_One, Montserrat } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
-
-const lilita = Lilita_One({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-koustubha",
-});
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-kids-zone",
+  variable: "--font-montserrat",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
-  title: "Koustubha Kids Zone",
+  title: "Koustubha Kids Zone & Yoga Kendra | Bengaluru",
   description:
-    "Nurturing Kids to Learn and Grow since 1998.",
+    "Discover Koustubha Kids Zone, a non-profit educational resource centre established in 1998, offering Montessori-based learning and holistic development in Vijayanagar, Bengaluru.",
+  keywords: [
+    "Koustubha Kids Zone",
+    "Preschool in Vijayanagar",
+    "Montessori School Bengaluru",
+    "Kindergarten Bengaluru",
+    "Koustubha Yoga Kendra",
+  ],
+  openGraph: {
+    title: "Koustubha Kids Zone & Yoga Kendra",
+    description:
+      "A place where curiosity is encouraged, creativity is nurtured and every child's journey matters.",
+    type: "website",
+    locale: "en_IN",
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
-      <body className={`${lilita.variable} ${montserrat.variable}`}>
+      <body className={`${montserrat.variable} antialiased`}>
         {children}
       </body>
     </html>
