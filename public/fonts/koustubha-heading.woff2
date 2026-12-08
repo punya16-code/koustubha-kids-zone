@@ -1,0 +1,14 @@
+@font-face {
+  font-family: "Koustubha";
+  src: url("/fonts/koustubha-heading.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.koustubha-logo {
+  font-family: "Koustubha", sans-serif;
+  color: #142d79;
+  font-weight: 900;
+  letter-spacing: 1px;
+}

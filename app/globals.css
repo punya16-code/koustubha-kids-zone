@@ -1,26 +1,287 @@
+
 @import "tailwindcss";
 
+@font-face {
+  font-family: "KoustubhaHeading";
+  src: url("/fonts/koustubha%20heading.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --royal-blue: #142D79;
+  --primary-blue: #2455B5;
+  --deep-blue: #0D2057;
+  --yellow: #FFD447;
+  --soft-yellow: #FFF0A8;
+  --gold: #D7A900;
+
+  --background: #FFFFFF;
+  --soft-background: #F7F9FD;
+  --foreground: #172443;
+  --muted: #526078;
+  --border: #E1E6EF;
+
+  --font-display: "KoustubhaHeading", Georgia, serif;
+  --font-body: var(--font-montserrat, Arial, sans-serif);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--deep-blue);
+}
+
+.container {
+  width: min(1320px, calc(100% - 80px));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.section-label {
+  display: inline-block;
+  color: var(--primary-blue);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, var(--yellow), var(--soft-yellow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.primary-button {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 28px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(110deg, var(--yellow), #FFE995);
+  color: var(--deep-blue);
+  font-size: 16px;
+  font-weight: 800;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px #071A4630;
+}
+
+.secondary-button {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 27px;
+  border: 1px solid #FFFFFF80;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  transition: all .3s ease;
+}
+
+.secondary-button:hover {
+  border-color: white;
+  background: #FFFFFF18;
+  transform: translateY(-2px);
+}
+
+.koustubha-logo {
+  font-family: "KoustubhaHeading", Georgia, serif;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.kids-zone-logo {
+  font-family: var(--font-body);
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.premium-card {
+  border: 1px solid var(--border);
+  background: white;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-6px);
+  border-color: #D8C16B;
+  box-shadow: 0 22px 55px #142D7912;
+}
+
+.image-reveal {
+  overflow: hidden;
+}
+
+.image-reveal img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.image-reveal:hover img {
+  transform: scale(1.045);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* SITE-WIDE READABILITY IMPROVEMENTS */
+
+p {
+  color: inherit;
+}
+
+.text-xs {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.text-sm {
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+
+/* Prevent tiny custom text sizes from becoming difficult to read */
+[class*="text-[9px]"],
+[class*="text-[10px]"],
+[class*="text-[11px]"] {
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+
+[class*="text-[12px]"] {
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+
+[class*="text-[13px]"] {
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    width: min(100% - 56px, 900px);
+  }
+
+  .section-padding {
+    padding-top: 90px;
+    padding-bottom: 90px;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 82px;
+  }
+
+  body {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .section-padding {
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    min-height: 54px;
+    width: 100%;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
