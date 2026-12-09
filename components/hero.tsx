@@ -1,141 +1,205 @@
 
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { useRef } from "react";
+
+const programmes = [
+  "PLAY GROUP",
+  "NURSERY",
+  "KINDERGARTEN",
+  "DAYCARE",
+  "ACTIVITIES",
+];
+
+const letters = [
+  { char: "K", color: "#E35B62" },
+  { char: "I", color: "#75B76C" },
+  { char: "D", color: "#F2C34E" },
+  { char: "S", color: "#E35B62" },
+  { char: " ", color: "transparent" },
+  { char: "Z", color: "#79A8E8" },
+  { char: "O", color: "#E35B62" },
+  { char: "N", color: "#75B76C" },
+  { char: "E", color: "#F2C34E" },
+];
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.09]);
+
   return (
     <section
+      ref={heroRef}
       id="home"
-      className="relative isolate overflow-hidden bg-[#10265F] pt-[82px] text-white lg:pt-[94px]"
+      className="relative isolate flex min-h-[760px] items-center overflow-hidden bg-[#10245C] sm:min-h-[820px] lg:min-h-[880px]"
     >
-      {/* Background details */}
-      <div className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full border border-white/10" />
-      <div className="pointer-events-none absolute -right-20 top-28 h-[360px] w-[360px] rounded-full border border-white/10" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-[#2455B5]/30 blur-3xl" />
+      {/* CLASSROOM PHOTOGRAPH */}
+      <motion.div
+        style={{ y: imageY, scale: imageScale }}
+        className="absolute inset-0 z-0"
+      >
+        
+<div
+  className="absolute inset-0 bg-cover bg-center"
+  style={{
+    backgroundImage: "url('/home-children.webp')",
+    backgroundPosition: "55% center",
+    backgroundSize: "130% auto",
+  }}
+/>
 
-      <div className="container relative grid min-h-[680px] items-center gap-14 py-16 lg:min-h-[760px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20">
+      </motion.div>
 
-        {/* LEFT CONTENT */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative z-10 max-w-[690px]"
-        >
-          <div className="mb-8 inline-flex items-center gap-3 border-b border-[#FFD447]/40 pb-3">
-            <Sparkles size={17} className="text-[#FFD447]" />
-            <span className="text-[11px] font-bold tracking-[3px] text-[#FFE995] sm:text-xs">
-              A LEGACY OF LEARNING SINCE 1998
+      {/* LIGHTER OVERLAYS — KEEP THE CHILDREN VISIBLE */}
+      <div className="absolute inset-0 z-10 bg-[#091A43]/5" />
+
+      <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#091A43]/65 via-[#10245C]/20 to-transparent" />
+
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#091A43]/35 via-transparent to-[#091A43]/5" />
+
+      {/* DECORATIVE DEPTH */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 100, repeat: Infinity, ease: "linear" }}
+        className="pointer-events-none absolute -right-28 top-16 z-10 h-[420px] w-[420px] rounded-full border border-white/25"
+      />
+
+      <div className="pointer-events-none absolute -right-12 top-32 z-10 h-[280px] w-[280px] rounded-full border border-[#FFD447]/35" />
+
+      {/* HERO CONTENT */}
+      <div className="container relative z-20 pb-32 pt-36 sm:pb-36 lg:pt-40">
+        <div className="max-w-[900px]">
+
+          {/* CERTIFICATION */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/70 bg-[#10245C]/85 px-5 py-3 text-white shadow-xl backdrop-blur-md"
+          >
+            <Sparkles size={18} className="text-[#FFD447]" />
+            <span className="text-sm font-extrabold text-white">
+              ISO 9001:2015 Certified Preschool
             </span>
-          </div>
+          </motion.div>
 
-          <h1 className="text-[45px] font-black leading-[1.08] tracking-[-1.8px] sm:text-[58px] lg:text-[68px] xl:text-[76px]">
-            Every Child.
-            <br />
-            A World of
-            <br />
-            <span className="text-[#FFD447]">
-              Possibilities.
-            </span>
-          </h1>
+          {/* BRAND */}
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.1 }}
+          >
+            <p className="text-base font-black uppercase tracking-[5px] !text-[#FFE16B] drop-shadow-lg">
+              Welcome to
+            </p>
 
-          <p className="mt-8 max-w-[530px] text-[16px] leading-[1.9] text-blue-100 sm:text-[18px] lg:text-[19px]">
-            A place where curiosity is encouraged, creativity
-            is nurtured and every child's unique potential is
-            given room to grow.
-          </p>
+            <h1 className="mt-3 text-5xl font-black uppercase leading-[1.02] tracking-[-2px] !text-white drop-shadow-[0_5px_15px_#000000] sm:text-7xl lg:text-[100px]">
+              KOUSTUBHA
+            </h1>
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-2 flex flex-wrap items-center gap-0.5 text-4xl font-semibold sm:text-6xl lg:text-[76px]">
+              {letters.map((item, index) => (
+                <motion.span
+                  key={index}
+                  initial={{ opacity: 0, y: 25, rotateX: -45 }}
+                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                  transition={{ duration: 0.65, delay: 0.2 + index * 0.06 }}
+                  style={{ color: item.color }}
+                  className="font-serif italic drop-shadow-[0_3px_8px_#000000]"
+                >
+                  {item.char === " " ? "\u00A0" : item.char}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* KYC PROFILE — READABLE PANEL */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="mt-8 inline-block max-w-full rounded-xl border border-white/50 bg-[#10245C]/90 px-6 py-5 shadow-2xl sm:px-8 sm:py-6"
+          >
+            <h2 className="text-2xl font-black leading-tight !text-white sm:text-3xl lg:text-4xl">
+              KNOW YOUR CHILD
+            </h2>
+
+            <p className="mt-3 text-lg font-extrabold !text-[#FFE16B] sm:text-xl">
+              (KYC PROFILE)
+            </p>
+
+            <p className="mt-3 text-lg font-bold !text-white sm:text-xl">
+              Your Pathway To Excellence
+            </p>
+          </motion.div>
+
+          {/* PROGRAMMES */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.55 }}
+            className="mt-8 flex max-w-[850px] flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-white/50 bg-[#10245C]/85 px-4 py-5 text-sm font-black tracking-wide text-white shadow-xl sm:text-base"
+          >
+            {programmes.map((programme, index) => (
+              <span key={programme} className="flex items-center gap-4">
+                <span className="text-white">{programme}</span>
+                {index !== programmes.length - 1 && (
+                  <span className="text-[#FFE16B]">|</span>
+                )}
+              </span>
+            ))}
+          </motion.div>
+
+          {/* BUTTONS */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="mt-8 flex flex-col gap-4 sm:flex-row"
+          >
             <a
               href="#admissions"
-              className="primary-button w-full sm:w-auto"
+              className="group inline-flex min-h-[60px] items-center justify-center gap-3 rounded-xl bg-[#FFD447] px-8 text-base font-black text-[#14275F] shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-[#FFE58A]"
             >
               Explore Admissions
-              <ArrowRight size={18} />
+              <ArrowUpRight size={20} />
             </a>
 
             <a
               href="#about"
-              className="secondary-button w-full sm:w-auto"
+              className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-xl border-2 border-white bg-[#142D79] px-8 text-base font-extrabold !text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-[#2855B5]"
             >
-              Discover Koustubha
-              <ArrowUpRight size={17} />
+              <span className="!text-white">Discover Our Story</span>
+              <ArrowUpRight size={18} className="text-white" />
             </a>
-          </div>
-
-          {/* Establishment detail */}
-          <div className="mt-14 flex items-center gap-5 border-t border-white/15 pt-7">
-            <div className="text-[38px] font-black leading-none text-[#FFD447] sm:text-[44px]">
-              28
-            </div>
-
-            <div>
-              <p className="text-sm font-bold text-white sm:text-base">
-                Years of Learning & Growth
-              </p>
-              <p className="mt-1 text-xs text-blue-200 sm:text-sm">
-                Established 14 November 1998
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* RIGHT VISUAL */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.15 }}
-          className="relative mx-auto w-full max-w-[570px] lg:ml-auto"
-        >
-          <div className="relative aspect-[4/4.4] overflow-hidden rounded-t-[180px] rounded-b-[24px] border border-white/20 bg-gradient-to-br from-[#DCE7FF] via-[#F6EFD9] to-[#B8C9EE] sm:rounded-t-[240px]">
-
-            {/* Temporary photography treatment */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#E6EDFC] via-[#F8F1DD] to-[#B9CCEF] p-8 text-center">
-
-              <div className="absolute inset-5 rounded-t-[160px] rounded-b-[16px] border border-white/60 sm:rounded-t-[210px]" />
-
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-white/80 shadow-xl sm:h-32 sm:w-32">
-                <span className="koustubha-logo text-6xl text-[#142D79] sm:text-7xl">
-                  K
-                </span>
-              </div>
-
-              <p className="relative mt-7 text-2xl font-black text-[#142D79] sm:text-3xl">
-                A Place to
-                <br />
-                Learn & Grow
-              </p>
-
-              <p className="relative mt-3 text-sm text-[#435477]">
-                Koustubha Kids Zone
-              </p>
-
-              <div className="relative mt-7 rounded-full bg-[#142D79] px-5 py-2.5 text-[10px] font-bold tracking-[2px] text-white">
-                SCHOOL PHOTOGRAPHY PENDING
-              </div>
-            </div>
-          </div>
-
-          {/* Floating detail */}
-          <div className="absolute -bottom-5 -left-3 rounded-2xl bg-[#FFD447] px-5 py-4 text-[#142D79] shadow-2xl sm:-left-8 sm:px-7 sm:py-5">
-            <p className="text-2xl font-black sm:text-3xl">
-              Since '98
-            </p>
-            <p className="mt-1 text-[10px] font-bold tracking-wider sm:text-xs">
-              GROWING TOGETHER
-            </p>
-          </div>
-
-          <div className="absolute right-3 top-8 rounded-full border border-white/40 bg-white/15 px-4 py-2 text-[10px] font-bold tracking-wider text-white backdrop-blur-md sm:right-0 sm:top-16">
-            LEARN · EXPLORE · DISCOVER
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Bottom accent */}
-      <div className="h-[7px] bg-gradient-to-r from-[#FFD447] via-[#FFF0A8] to-[#FFD447]" />
+      {/* SCROLL INDICATOR */}
+      <motion.a
+        href="#about"
+        animate={{ y: [0, 7, 0] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2 rounded-full border border-white/60 bg-[#10245C] px-7 py-3 text-white shadow-2xl transition hover:bg-[#2455B5]"
+      >
+        <span className="whitespace-nowrap text-xs font-black uppercase tracking-[2.5px] !text-white sm:text-sm">
+          Scroll to explore
+        </span>
+        <ArrowDown size={23} strokeWidth={3} className="text-[#FFD447]" />
+      </motion.a>
+
+      {/* COLOUR ACCENT */}
+      <div className="absolute bottom-0 left-0 z-20 h-1.5 w-full bg-gradient-to-r from-[#E35B62] via-[#FFD447] to-[#75B76C]" />
     </section>
   );
 }

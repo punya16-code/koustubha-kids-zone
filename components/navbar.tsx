@@ -2,117 +2,146 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Menu,
+  X,
+} from "lucide-react";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Our Story", href: "#about" },
-  { name: "Programmes", href: "#programmes" },
-  { name: "Activities", href: "#activities" },
-  { name: "Yoga Kendra", href: "#yoga" },
-  { name: "Gallery", href: "#gallery" },
-  { name: "Contact", href: "#contact" },
+  { label: "Home", href: "#home" },
+  { label: "Our Story", href: "#about" },
+  { label: "Programmes", href: "#programmes" },
+  { label: "Our Activities", href: "#activities" },
+  { label: "Yoga Kendra", href: "#yoga" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const closeMenu = () => setMobileOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E8ECF4] bg-white/95 backdrop-blur-xl">
-      <nav className="container flex h-[82px] items-center justify-between gap-5 lg:h-[94px]">
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#192F78]/10 bg-white/95 shadow-sm backdrop-blur-xl">
+        <div className="container flex h-[76px] items-center justify-between gap-5 lg:h-[82px]">
 
-        {/* BRAND */}
-        <a
-          href="#home"
-          aria-label="Koustubha Kids Zone homepage"
-          className="flex shrink-0 items-center gap-3"
-        >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-[#142D79] bg-[#FFF9E8] lg:h-[54px] lg:w-[54px]">
-            <span className="koustubha-logo text-[30px] text-[#142D79] lg:text-[34px]">
+          {/* BRAND */}
+          <a
+            href="#home"
+            onClick={closeMenu}
+            className="group flex shrink-0 items-center gap-3"
+            aria-label="Koustubha Kids Zone Home"
+          >
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-[#192F78] text-3xl font-serif font-bold text-[#192F78] transition duration-300 group-hover:rotate-6 group-hover:bg-[#192F78] group-hover:text-white">
               K
-            </span>
-          </div>
+            </div>
 
-          <div className="flex flex-col">
-            <span className="koustubha-logo text-[23px] leading-none text-[#142D79] sm:text-[27px] lg:text-[30px]">
-              KOUSTUBHA
-            </span>
+            <div className="flex flex-col leading-none">
+              <span className="koustubha-logo text-[22px] font-black tracking-tight text-[#192F78] sm:text-[25px]">
+                KOUSTUBHA
+              </span>
 
-            <span className="kids-zone-logo mt-[6px] text-[9px] leading-none text-[#C49B19] sm:text-[10px]">
-              KIDS ZONE
-            </span>
-          </div>
-        </a>
+              <span className="mt-1.5 text-[10px] font-black tracking-[4px] text-[#B18B00]">
+                KIDS ZONE
+              </span>
+            </div>
+          </a>
 
-        {/* DESKTOP LINKS */}
-        <div className="hidden items-center gap-5 xl:flex 2xl:gap-7">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="whitespace-nowrap text-[13px] font-semibold tracking-wide text-[#35415D] transition-colors duration-200 hover:text-[#2455B5] 2xl:text-sm"
-            >
-              {link.name}
-            </a>
-          ))}
-        </div>
-
-        {/* DESKTOP CTA */}
-        <a
-          href="#admissions"
-          className="hidden shrink-0 items-center gap-3 rounded-lg bg-[#142D79] px-5 py-3.5 text-[13px] font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#2455B5] hover:shadow-lg xl:inline-flex"
-        >
-          Admissions
-          <ArrowUpRight size={17} />
-        </a>
-
-        {/* MOBILE MENU BUTTON */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E6EAF2] text-[#142D79] transition hover:bg-[#F2F5FC] xl:hidden"
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </nav>
-
-      {/* MOBILE NAVIGATION */}
-      <div
-        className={`absolute left-0 top-full w-full overflow-hidden border-t border-[#E8ECF4] bg-white shadow-xl transition-all duration-300 xl:hidden ${
-          menuOpen
-            ? "visible max-h-[600px] opacity-100"
-            : "invisible max-h-0 opacity-0"
-        }`}
-      >
-        <div className="container py-5">
-          <div className="flex flex-col">
-            {navLinks.map((link, index) => (
+          {/* DESKTOP NAVIGATION */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-5 xl:flex"
+          >
+            {navLinks.map((link) => (
               <a
-                key={link.name}
+                key={link.href}
                 href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-between border-b border-slate-100 py-4 text-[15px] font-semibold text-[#142D79] transition-colors hover:text-[#2455B5]"
+                className="relative whitespace-nowrap py-2 text-[14px] font-bold text-[#24324B] transition-colors duration-300 hover:text-[#2455B5] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#FFD447] after:transition-all after:duration-300 hover:after:w-full"
               >
-                <span>{link.name}</span>
-                <span className="text-xs text-slate-300">
-                  0{index + 1}
-                </span>
+                {link.label}
               </a>
             ))}
-          </div>
+          </nav>
 
+          {/* DESKTOP ADMISSIONS BUTTON */}
           <a
             href="#admissions"
-            onClick={() => setMenuOpen(false)}
-            className="mt-5 flex w-full items-center justify-center gap-3 rounded-lg bg-[#142D79] px-5 py-4 text-sm font-bold text-white"
+            className="hidden min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#192F78] px-6 py-3 text-sm font-extrabold !text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#2855B5] hover:shadow-xl lg:inline-flex"
           >
-            Enquire About Admissions
-            <ArrowUpRight size={17} />
+            <span className="!text-white">Admissions</span>
+            <ArrowUpRight
+              size={17}
+              className="!text-white"
+            />
           </a>
+
+          {/* MOBILE MENU BUTTON */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E1E6EF] bg-white text-[#192F78] transition hover:bg-[#EEF2FC] xl:hidden"
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* MOBILE NAVIGATION */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close navigation menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeMenu}
+              className="fixed inset-0 z-40 bg-[#091A43]/55 backdrop-blur-sm xl:hidden"
+            />
+
+            <motion.nav
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, y: -15, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -15, scale: 0.98 }}
+              transition={{ duration: 0.25 }}
+              className="fixed left-5 right-5 top-[86px] z-50 max-h-[calc(100vh-110px)] overflow-y-auto rounded-2xl border border-[#E1E6EF] bg-white p-5 shadow-2xl xl:hidden"
+            >
+              <div className="flex flex-col">
+                {navLinks.map((link, index) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeMenu}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.04 }}
+                    className="border-b border-[#E9EDF4] py-4 text-base font-bold text-[#192F78] transition-colors hover:bg-[#F7F9FD] hover:text-[#2455B5]"
+                  >
+                    {link.label}
+                  </motion.a>
+                ))}
+
+                <a
+                  href="#admissions"
+                  onClick={closeMenu}
+                  className="mt-5 flex min-h-[54px] items-center justify-center gap-3 rounded-xl bg-[#192F78] px-6 py-3 text-base font-extrabold !text-white shadow-lg transition hover:bg-[#2855B5]"
+                >
+                  <span className="!text-white">Admissions</span>
+                  <ArrowUpRight size={19} className="!text-white" />
+                </a>
+              </div>
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
