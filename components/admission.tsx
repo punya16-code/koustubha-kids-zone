@@ -10,6 +10,7 @@ import {
   Phone,
   ShieldCheck,
   UserRound,
+  CalendarDays,
 } from "lucide-react";
 
 const initialForm = {
@@ -17,19 +18,63 @@ const initialForm = {
   phone: "",
   email: "",
   childName: "",
-  childAge: "",
+  childDob: "",
   programme: "",
 };
+
+function calculateAge(dateOfBirth: string) {
+  if (!dateOfBirth) return "";
+
+  const [year, month, day] = dateOfBirth.split("-").map(Number);
+
+  const today = new Date();
+  const birthDate = new Date(year, month - 1, day);
+
+  if (birthDate > today) return "";
+
+  let years = today.getFullYear() - year;
+  let months = today.getMonth() - (month - 1);
+
+  if (today.getDate() < day) {
+    months--;
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  if (years === 0 && months === 0) {
+    return "Less than 1 month";
+  }
+
+  const yearText = years > 0
+    ? `${years} year${years !== 1 ? "s" : ""}`
+    : "";
+
+  const monthText = months > 0
+    ? `${months} month${months !== 1 ? "s" : ""}`
+    : "";
+
+  return [yearText, monthText].filter(Boolean).join(", ");
+}
 
 export default function Admissions() {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
+  const childAge = calculateAge(form.childDob);
+
+  const today = new Date();
+  const maxDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+
   function handleChange(
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement
-    >
+    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) {
     const { name, value } = event.target;
 
@@ -48,21 +93,52 @@ export default function Admissions() {
     setError("");
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  setError("");
 
-    if (form.phone.length !== 10) {
-      setError("Please enter a valid 10-digit mobile number.");
-      return;
-    }
+  if (form.phone.length !== 10) {
+    setError("Please enter a valid 10-digit mobile number.");
+    return;
+  }
 
-    if (!form.programme) {
-      setError("Please select a programme.");
-      return;
+  if (!form.childDob || !childAge) {
+    setError("Please enter a valid date of birth.");
+    return;
+  }
+
+  if (!form.programme) {
+    setError("Please select a programme.");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admissions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ...form,
+        childAge,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Unable to submit your enquiry.");
     }
 
     setSubmitted(true);
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Something went wrong. Please try again."
+    );
   }
+}
 
   const inputClass =
     "mt-2 w-full rounded-xl border border-[#DDE3EF] bg-[#F9FAFD] px-4 py-4 text-[15px] text-[#172443] outline-none transition-all placeholder:text-[#9AA6BB] focus:border-[#2455B5] focus:bg-white focus:ring-4 focus:ring-[#2455B5]/10";
@@ -299,21 +375,34 @@ export default function Admissions() {
 
                       <div>
                         <label
-                          htmlFor="childAge"
+                          htmlFor="childDob"
                           className="text-[13px] font-bold text-[#172443]"
                         >
-                          Child's Age *
+                          Date of Birth *
                         </label>
-                        <input
-                          id="childAge"
-                          name="childAge"
-                          type="text"
-                          required
-                          value={form.childAge}
-                          onChange={handleChange}
-                          placeholder="e.g. 3 years"
-                          className={inputClass}
-                        />
+
+                        <div className="relative">
+                          <input
+                            id="childDob"
+                            name="childDob"
+                            type="date"
+                            required
+                            max={maxDate}
+                            value={form.childDob}
+                            onChange={handleChange}
+                            className={`${inputClass} pr-11`}
+                          />
+                          <CalendarDays
+                            size={19}
+                            className="pointer-events-none absolute right-4 top-1/2 mt-1 -translate-y-1/2 text-[#2455B5]"
+                          />
+                        </div>
+
+                        <div className="mt-3 rounded-xl bg-[#E8EEFB] px-4 py-3">
+                          <p className="text-[13px] font-bold text-[#2455B5]">
+                            Age: {childAge || "Will be calculated automatically"}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>

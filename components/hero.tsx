@@ -33,8 +33,8 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.09]);
+  const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.09]);
 
   return (
     <section
@@ -42,29 +42,29 @@ export default function Hero() {
       id="home"
       className="relative isolate flex min-h-[760px] items-center overflow-hidden bg-[#10245C] sm:min-h-[820px] lg:min-h-[880px]"
     >
-      {/* CLASSROOM PHOTOGRAPH */}
+      {/* FULL-SCREEN SLIDESHOW VIDEO */}
       <motion.div
-        style={{ y: imageY, scale: imageScale }}
-        className="absolute inset-0 z-0"
+        style={{ y: videoY, scale: videoScale }}
+        className="absolute inset-0 z-0 overflow-hidden"
       >
-        
-<div
-  className="absolute inset-0 bg-cover bg-center"
-  style={{
-    backgroundImage: "url('/home-children.webp')",
-    backgroundPosition: "55% center",
-    backgroundSize: "130% auto",
-  }}
-/>
-
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          src="/koustubha-hero.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
       </motion.div>
 
-      {/* LIGHTER OVERLAYS — KEEP THE CHILDREN VISIBLE */}
-      <div className="absolute inset-0 z-10 bg-[#091A43]/5" />
+      {/* VIDEO OVERLAYS */}
+      <div className="absolute inset-0 z-10 bg-[#091A43]/10" />
 
-      <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#091A43]/65 via-[#10245C]/20 to-transparent" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#091A43]/65 via-[#10245C]/25 to-transparent" />
 
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#091A43]/35 via-transparent to-[#091A43]/5" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#091A43]/45 via-transparent to-[#091A43]/10" />
 
       {/* DECORATIVE DEPTH */}
       <motion.div
@@ -122,7 +122,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* KYC PROFILE — READABLE PANEL */}
+          {/* KYC PROFILE */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}

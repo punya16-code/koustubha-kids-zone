@@ -63,6 +63,7 @@ export default function Yoga() {
       <div className="pointer-events-none absolute -bottom-48 -left-32 h-[420px] w-[420px] rounded-full bg-[#2455B5]/20 blur-3xl" />
 
       <div className="container relative z-10">
+
         {/* INTRO */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -124,13 +125,168 @@ export default function Yoga() {
           </div>
         </motion.div>
 
-        {/* PROGRAMMES */}
+        
+{/* YOGA PHOTO GALLERY */}
+<div className="mt-20">
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.6 }}
+    className="mb-9 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"
+  >
+    <div>
+      <span className="text-[11px] font-bold uppercase tracking-[2.5px] text-[#FFD447]">
+        Moments at Koustubha
+      </span>
+      <h3 className="heading-display mt-3 text-[32px] text-white sm:text-[40px]">
+        Our Yoga Journey
+      </h3>
+    </div>
+
+    <p className="max-w-sm text-[14px] leading-7 text-white/55">
+      A glimpse into the practice, dedication and achievements
+      of Koustubha Yoga Kendra.
+    </p>
+  </motion.div>
+
+  <div className="rounded-2xl border border-white/15 bg-white/[0.035] p-3 sm:p-5 lg:p-6">
+
+    {/* DESKTOP EDITORIAL LAYOUT */}
+    <div className="hidden grid-cols-[1fr_1.65fr_1fr] gap-4 md:grid">
+
+      {/* LEFT COLUMN */}
+      <div className="grid grid-rows-2 gap-4">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="overflow-hidden rounded-xl"
+        >
+          <img
+            src="/1.webp"
+            alt="Yoga practice at Koustubha"
+            loading="lazy"
+            className="h-full min-h-[190px] w-full object-cover transition-transform duration-700 hover:scale-105"
+          />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="overflow-hidden rounded-xl"
+        >
+          <img
+            src="/2.webp"
+            alt="Yoga practice at Koustubha"
+            loading="lazy"
+            className="h-full min-h-[190px] w-full object-cover transition-transform duration-700 hover:scale-105"
+          />
+        </motion.div>
+      </div>
+
+      {/* CENTRE FEATURE IMAGE */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="relative flex min-h-[410px] items-center justify-center overflow-hidden rounded-xl border border-[#FFD447]/40 bg-[#0B1944] p-3"
+      >
+        <img
+          src="/6.webp"
+          alt="Koustubha Yoga Kendra award recognition"
+          loading="lazy"
+          className="max-h-[500px] w-full object-contain"
+        />
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#081638]/80 to-transparent px-5 pb-5 pt-12">
+          <span className="text-[10px] font-bold uppercase tracking-[2.5px] text-[#FFD447]">
+            A proud moment
+          </span>
+          <p className="mt-1 text-sm font-semibold text-white">
+            Koustubha Yoga Kendra
+          </p>
+        </div>
+      </motion.div>
+
+      {/* RIGHT COLUMN */}
+      <div className="grid grid-rows-3 gap-4">
+        {["/3.webp", "/4.webp", "/5.webp"].map((image, index) => (
+          <motion.div
+            key={image}
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className="min-h-[125px] overflow-hidden rounded-xl"
+          >
+            <img
+              src={image}
+              alt={`Yoga practice at Koustubha ${index + 1}`}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+
+    {/* MOBILE LAYOUT */}
+    <div className="grid grid-cols-2 gap-3 md:hidden">
+
+      <div className="col-span-2 overflow-hidden rounded-xl border border-[#FFD447]/40 bg-[#0B1944] p-2">
+        <img
+          src="/6.webp"
+          alt="Koustubha Yoga Kendra award recognition"
+          loading="lazy"
+          className="max-h-[380px] w-full object-contain"
+        />
+        <div className="px-3 pb-2 pt-3">
+          <span className="text-[10px] font-bold uppercase tracking-[2px] text-[#FFD447]">
+            A proud moment
+          </span>
+          <p className="mt-1 text-sm font-semibold text-white">
+            Koustubha Yoga Kendra
+          </p>
+        </div>
+      </div>
+
+      {["/1.webp", "/2.webp", "/3.webp", "/4.webp", "/5.webp"].map(
+        (image, index) => (
+          <motion.div
+            key={image}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.07 }}
+            className="aspect-[4/5] overflow-hidden rounded-xl"
+          >
+            <img
+              src={image}
+              alt={`Yoga practice at Koustubha ${index + 1}`}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+          </motion.div>
+        )
+      )}
+    </div>
+  </div>
+</div>
+
+
+        {/* YOGA PROGRAMMES */}
         <div className="mt-20">
           <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[2.5px] text-[#FFD447]">
                 Explore the offerings
               </span>
+
               <h3 className="heading-display mt-3 text-[32px] text-white sm:text-[40px]">
                 Yoga Programmes
               </h3>
@@ -185,6 +341,7 @@ export default function Yoga() {
             <h3 className="heading-display text-[26px] text-white sm:text-[31px]">
               Begin your wellness journey.
             </h3>
+
             <p className="mt-2 text-[14px] text-white/55">
               Contact Koustubha Yoga Kendra for programme details and availability.
             </p>
@@ -199,10 +356,12 @@ export default function Yoga() {
           </a>
         </div>
 
+        {/* DISCLAIMER */}
         <p className="mt-8 text-[11px] leading-6 text-white/40">
           Programme availability, schedules, eligibility and suitability should
           be confirmed directly with Koustubha Yoga Kendra.
         </p>
+
       </div>
     </section>
   );

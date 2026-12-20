@@ -42,7 +42,11 @@ const mapUrl =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(address);
 
-const whatsappUrl = "https://wa.me/919035601444";
+const kidsWhatsappUrl = "https://wa.me/919035601444";
+const yogaWhatsappUrl = "https://wa.me/919740905510";
+
+const whatsappButtonClass =
+  "mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-[#168A45] px-5 py-4 text-base font-bold !text-white shadow-lg shadow-green-900/15 transition hover:-translate-y-1 hover:bg-[#116F37] [&_svg]:text-white";
 
 export default function Contact() {
   return (
@@ -53,7 +57,6 @@ export default function Contact() {
       <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#FFD447]/20 blur-3xl" />
 
       <div className="container relative mx-auto px-5 md:px-8">
-
         {/* Heading */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF0A8] px-5 py-2 text-sm font-bold uppercase tracking-widest text-[#142D79]">
@@ -74,9 +77,8 @@ export default function Contact() {
           </p>
         </div>
 
-        {/* Contact cards */}
+        {/* Contact Cards */}
         <div className="grid gap-6 lg:grid-cols-2">
-
           {/* Koustubha Kids Zone */}
           <div className="rounded-3xl border border-[#E1E7F1] bg-white p-7 shadow-[0_12px_40px_rgba(20,45,121,0.08)] md:p-9">
             <div className="mb-6 flex items-center gap-4">
@@ -127,10 +129,10 @@ export default function Contact() {
             </div>
 
             <a
-              href={whatsappUrl}
+              href={kidsWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-[#168A45] px-5 py-4 text-base font-bold text-white shadow-lg shadow-green-900/15 transition hover:-translate-y-1 hover:bg-[#116F37]"
+              className={whatsappButtonClass}
             >
               <FaWhatsapp size={25} />
               Chat with Us on WhatsApp
@@ -191,12 +193,21 @@ export default function Contact() {
                 </p>
               </div>
             </div>
+
+            <a
+              href={yogaWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={whatsappButtonClass}
+            >
+              <FaWhatsapp size={25} />
+              Chat with Us on WhatsApp
+            </a>
           </div>
         </div>
 
         {/* Address and Map */}
         <div className="mt-8 grid overflow-hidden rounded-3xl border border-[#E1E7F1] bg-white shadow-[0_12px_40px_rgba(20,45,121,0.08)] lg:grid-cols-2">
-
           <div className="flex flex-col justify-center p-7 md:p-10">
             <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF0A8] text-[#142D79]">
               <MapPin size={28} />
@@ -224,7 +235,7 @@ export default function Contact() {
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex w-fit items-center gap-3 rounded-xl bg-[#142D79] px-6 py-4 font-bold text-white shadow-md transition hover:-translate-y-1 hover:bg-[#2455B5]"
+              className="mt-7 inline-flex w-fit items-center gap-3 rounded-xl bg-[#142D79] px-6 py-4 font-bold !text-white shadow-md transition hover:-translate-y-1 hover:bg-[#2455B5] [&_svg]:text-white"
             >
               <Navigation size={20} />
               Get Directions
@@ -267,7 +278,7 @@ export default function Contact() {
                 title={name}
                 className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#142D79] bg-[#142D79] text-white shadow-[0_7px_20px_rgba(20,45,121,0.28)] transition-all duration-300 hover:-translate-y-2 hover:border-[#FFD447] hover:bg-[#FFD447] hover:text-[#142D79]"
               >
-                <Icon size={31} />
+                <Icon size={31} className="text-white" />
               </a>
             ))}
           </div>
@@ -285,7 +296,7 @@ export default function Contact() {
           </p>
 
           <a
-            href={whatsappUrl}
+            href={kidsWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-7 inline-flex items-center gap-3 rounded-xl bg-[#FFD447] px-7 py-4 font-extrabold text-[#142D79] shadow-lg transition hover:-translate-y-1 hover:bg-white"
@@ -294,7 +305,6 @@ export default function Contact() {
             Enquire on WhatsApp
           </a>
         </div>
-
       </div>
     </section>
   );
