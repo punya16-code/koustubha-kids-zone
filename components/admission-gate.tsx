@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarDays, ArrowUpRight, X } from "lucide-react";
 
@@ -20,15 +20,45 @@ export default function AdmissionGate({
   });
 
   const [error, setError] = useState("");
+  const [age, setAge] = useState("");
+  const [maxDate, setMaxDate] = useState("");
 
-  function calculateAge(dob: string) {
-    if (!dob) return "";
+  // Calculate today's date after the component mounts.
+  useEffect(() => {
+    const today = new Date();
 
-    const [year, month, day] = dob.split("-").map(Number);
+    const formattedDate = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    setMaxDate(formattedDate);
+  }, []);
+
+  // Calculate the child's age whenever the date of birth changes.
+  useEffect(() => {
+    if (!form.childDob) {
+      setAge("");
+      return;
+    }
+
+    const [year, month, day] = form.childDob.split("-").map(Number);
     const today = new Date();
     const birth = new Date(year, month - 1, day);
 
-    if (birth > today) return "";
+    if (
+      !year ||
+      !month ||
+      !day ||
+      birth > today ||
+      birth.getFullYear() !== year ||
+      birth.getMonth() !== month - 1 ||
+      birth.getDate() !== day
+    ) {
+      setAge("");
+      return;
+    }
 
     let years = today.getFullYear() - year;
     let months = today.getMonth() - (month - 1);
@@ -40,22 +70,20 @@ export default function AdmissionGate({
       months += 12;
     }
 
-    if (years === 0 && months === 0) return "Less than 1 month";
+    if (years === 0 && months === 0) {
+      setAge("Less than 1 month");
+      return;
+    }
 
-    return [
+    const calculatedAge = [
       years ? `${years} year${years !== 1 ? "s" : ""}` : "",
       months ? `${months} month${months !== 1 ? "s" : ""}` : "",
-    ].filter(Boolean).join(", ");
-  }
+    ]
+      .filter(Boolean)
+      .join(", ");
 
-  const age = calculateAge(form.childDob);
-
-  const today = new Date();
-  const maxDate = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0"),
-  ].join("-");
+    setAge(calculatedAge);
+  }, [form.childDob]);
 
   function updateField(
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -110,6 +138,7 @@ export default function AdmissionGate({
           <X size={22} />
         </button>
 
+        {/* Header */}
         <div className="relative overflow-hidden bg-[#142D79] px-6 py-7 text-white sm:px-9 sm:py-9">
           <div className="absolute -right-12 -top-20 h-52 w-52 rounded-full bg-[#FFD447]/15" />
 
@@ -126,6 +155,7 @@ export default function AdmissionGate({
           </p>
         </div>
 
+        {/* Enquiry Form */}
         <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-9">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[2px] text-[#2455B5]">
@@ -188,12 +218,13 @@ export default function AdmissionGate({
                     name="childDob"
                     type="date"
                     required
-                    max={maxDate}
+                    max={maxDate || undefined}
                     value={form.childDob}
                     onChange={updateField}
                     className={inputClass}
                     aria-label="Child's date of birth"
                   />
+
                   <CalendarDays
                     size={17}
                     className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#2455B5]"
@@ -227,7 +258,10 @@ export default function AdmissionGate({
           </div>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            <p
+              role="alert"
+              className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+            >
               {error}
             </p>
           )}
