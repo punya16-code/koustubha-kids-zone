@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -27,10 +27,19 @@ function calculateAge(dateOfBirth: string) {
 
   const [year, month, day] = dateOfBirth.split("-").map(Number);
 
+  if (!year || !month || !day) return "";
+
   const today = new Date();
   const birthDate = new Date(year, month - 1, day);
 
-  if (birthDate > today) return "";
+  if (
+    birthDate > today ||
+    birthDate.getFullYear() !== year ||
+    birthDate.getMonth() !== month - 1 ||
+    birthDate.getDate() !== day
+  ) {
+    return "";
+  }
 
   let years = today.getFullYear() - year;
   let months = today.getMonth() - (month - 1);
@@ -48,13 +57,15 @@ function calculateAge(dateOfBirth: string) {
     return "Less than 1 month";
   }
 
-  const yearText = years > 0
-    ? `${years} year${years !== 1 ? "s" : ""}`
-    : "";
+  const yearText =
+    years > 0
+      ? `${years} year${years !== 1 ? "s" : ""}`
+      : "";
 
-  const monthText = months > 0
-    ? `${months} month${months !== 1 ? "s" : ""}`
-    : "";
+  const monthText =
+    months > 0
+      ? `${months} month${months !== 1 ? "s" : ""}`
+      : "";
 
   return [yearText, monthText].filter(Boolean).join(", ");
 }
@@ -64,14 +75,26 @@ export default function Admissions() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
-  const childAge = calculateAge(form.childDob);
+  const [childAge, setChildAge] = useState("");
+  const [maxDate, setMaxDate] = useState("");
 
-  const today = new Date();
-  const maxDate = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0"),
-  ].join("-");
+  // Set today's date after the component mounts.
+  useEffect(() => {
+    const today = new Date();
+
+    const formattedDate = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    setMaxDate(formattedDate);
+  }, []);
+
+  // Calculate age whenever the child's date of birth changes.
+  useEffect(() => {
+    setChildAge(calculateAge(form.childDob));
+  }, [form.childDob]);
 
   function handleChange(
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -93,52 +116,58 @@ export default function Admissions() {
     setError("");
   }
 
-async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  setError("");
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault();
+    setError("");
 
-  if (form.phone.length !== 10) {
-    setError("Please enter a valid 10-digit mobile number.");
-    return;
-  }
-
-  if (!form.childDob || !childAge) {
-    setError("Please enter a valid date of birth.");
-    return;
-  }
-
-  if (!form.programme) {
-    setError("Please select a programme.");
-    return;
-  }
-
-  try {
-    const response = await fetch("/api/admissions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        ...form,
-        childAge,
-      }),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Unable to submit your enquiry.");
+    if (form.phone.length !== 10) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
     }
 
-    setSubmitted(true);
-  } catch (err) {
-    setError(
-      err instanceof Error
-        ? err.message
-        : "Something went wrong. Please try again."
-    );
+    const calculatedAge = calculateAge(form.childDob);
+
+    if (!form.childDob || !calculatedAge) {
+      setError("Please enter a valid date of birth.");
+      return;
+    }
+
+    if (!form.programme) {
+      setError("Please select a programme.");
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/admissions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...form,
+          childAge: calculatedAge,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Unable to submit your enquiry."
+        );
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    }
   }
-}
 
   const inputClass =
     "mt-2 w-full rounded-xl border border-[#DDE3EF] bg-[#F9FAFD] px-4 py-4 text-[15px] text-[#172443] outline-none transition-all placeholder:text-[#9AA6BB] focus:border-[#2455B5] focus:bg-white focus:ring-4 focus:ring-[#2455B5]/10";
@@ -150,6 +179,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     >
       <div className="container">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+
           {/* LEFT CONTENT */}
           <motion.div
             initial={{ opacity: 0, x: -25 }}
@@ -177,10 +207,12 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
             </p>
 
             <div className="mt-10 space-y-7 border-t border-[#DDE3EF] pt-8">
+
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8EEFB] text-[#2455B5]">
                   <UserRound size={21} />
                 </div>
+
                 <div>
                   <h3 className="text-[16px] font-extrabold text-[#172443]">
                     Tell us about your child
@@ -195,6 +227,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF0A8] text-[#142D79]">
                   <Phone size={21} />
                 </div>
+
                 <div>
                   <h3 className="text-[16px] font-extrabold text-[#172443]">
                     Let's connect
@@ -209,6 +242,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8EEFB] text-[#2455B5]">
                   <ClipboardList size={21} />
                 </div>
+
                 <div>
                   <h3 className="text-[16px] font-extrabold text-[#172443]">
                     Get programme details
@@ -218,12 +252,14 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                   </p>
                 </div>
               </div>
+
             </div>
 
             <div className="mt-10 rounded-2xl bg-[#142D79] p-7 text-white sm:p-8">
               <span className="text-[11px] font-bold uppercase tracking-[2px] text-[#FFD447]">
                 Koustubha Kids Zone
               </span>
+
               <p className="heading-display mt-3 text-[27px] leading-snug sm:text-[31px]">
                 Every child's journey deserves a thoughtful beginning.
               </p>
@@ -249,9 +285,8 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                 </h3>
 
                 <p className="mt-4 max-w-sm text-[15px] leading-8 text-[#65718A]">
-                  Your details have been entered in this form preview.
-                  This website is not yet connected to an enquiry service,
-                  so your information has not been sent to the school.
+                  Your enquiry has been submitted successfully.
+                  Thank you for contacting Koustubha Kids Zone.
                 </p>
 
                 <button
@@ -260,6 +295,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                     setForm(initialForm);
                     setSubmitted(false);
                     setError("");
+                    setChildAge("");
                   }}
                   className="mt-8 inline-flex min-h-[52px] items-center justify-center rounded-lg bg-[#142D79] px-7 py-3 text-[14px] font-bold text-white transition hover:bg-[#2455B5]"
                 >
@@ -283,6 +319,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
+
                   <div>
                     <label
                       htmlFor="parentName"
@@ -290,6 +327,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                     >
                       Parent / Guardian Name *
                     </label>
+
                     <input
                       id="parentName"
                       name="parentName"
@@ -310,6 +348,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                       >
                         Mobile Number *
                       </label>
+
                       <input
                         id="phone"
                         name="phone"
@@ -324,6 +363,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                         placeholder="10-digit mobile number"
                         className={inputClass}
                       />
+
                       <p className="mt-2 text-[11px] text-[#8B96A9]">
                         Enter exactly 10 digits.
                       </p>
@@ -336,6 +376,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                       >
                         Email Address
                       </label>
+
                       <input
                         id="email"
                         name="email"
@@ -354,6 +395,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                     </p>
 
                     <div className="grid gap-5 sm:grid-cols-2">
+
                       <div>
                         <label
                           htmlFor="childName"
@@ -361,6 +403,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                         >
                           Child's Name *
                         </label>
+
                         <input
                           id="childName"
                           name="childName"
@@ -387,11 +430,12 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                             name="childDob"
                             type="date"
                             required
-                            max={maxDate}
+                            max={maxDate || undefined}
                             value={form.childDob}
                             onChange={handleChange}
                             className={`${inputClass} pr-11`}
                           />
+
                           <CalendarDays
                             size={19}
                             className="pointer-events-none absolute right-4 top-1/2 mt-1 -translate-y-1/2 text-[#2455B5]"
@@ -404,6 +448,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                           </p>
                         </div>
                       </div>
+
                     </div>
                   </div>
 
@@ -458,16 +503,18 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                       size={15}
                       className="mt-1 shrink-0 text-[#2455B5]"
                     />
+
                     <p className="text-[11px] leading-6 text-[#8B96A9]">
-                      Your details are entered locally in this preview.
-                      The form needs a backend connection before it can
-                      securely send enquiries to the school.
+                      Your enquiry will be processed securely through the
+                      website's enquiry service.
                     </p>
                   </div>
+
                 </form>
               </>
             )}
           </motion.div>
+
         </div>
       </div>
     </section>
